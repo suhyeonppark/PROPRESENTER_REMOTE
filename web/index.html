@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>ProPresenter Remote</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="status">
+      <span id="dot" class="dot"></span>
+      <span id="status-text">연결 중…</span>
+    </div>
+    <div class="meta">
+      <span id="pres-name">—</span>
+      <span id="counter" class="counter">-/-</span>
+    </div>
+    <button id="btn-grid" class="icon-btn" title="슬라이드 목록">▦</button>
+  </header>
+
+  <!-- 시작 화면: ProPresenter 연결 대기 -->
+  <section id="setup" class="setup">
+    <img class="setup-ico" src="/favicon.svg" alt="" width="56" height="75" />
+    <h1>ProPresenter 리모컨</h1>
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="hint" id="setup-msg">ProPresenter에 연결되면<br>자동으로 시작됩니다.</p>
+    <p class="hint sub-hint">연결이 안 되면 PC의 안내 창에서<br>ProPresenter 포트를 확인·설정하세요.</p>
+    <p id="setup-error" class="error"></p>
+  </section>
+
+  <!-- 메인 리모컨 화면 -->
+  <main id="remote" class="remote hidden">
+    <div class="previews">
+      <figure class="preview small prev">
+        <figcaption>이전</figcaption>
+        <div class="frame"><img id="img-prev" alt="이전 슬라이드" /></div>
+      </figure>
+      <figure class="preview current">
+        <figcaption>현재</figcaption>
+        <div class="frame"><img id="img-current" alt="현재 슬라이드" /></div>
+      </figure>
+      <figure class="preview small next">
+        <figcaption>다음</figcaption>
+        <div class="frame"><img id="img-next" alt="다음 슬라이드" /></div>
+      </figure>
+    </div>
+
+    <div class="controls">
+      <button id="btn-prev" class="nav-btn">‹ 이전</button>
+      <button id="btn-next" class="nav-btn primary">다음 ›</button>
+    </div>
+  </main>
+
+  <!-- 슬라이드 그리드 (오버레이) -->
+  <div id="grid-overlay" class="overlay hidden">
+    <div class="overlay-head">
+      <span>슬라이드로 이동</span>
+      <button id="btn-grid-close" class="icon-btn">✕</button>
+    </div>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
